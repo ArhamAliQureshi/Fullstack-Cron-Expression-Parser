@@ -7,7 +7,7 @@ Although the assignment only required a small parsing library, I intentionally e
 ## 🚀 Tech Stack
 
 ### Frontend (port: 3000)
-- React (Vite) for a fast, minimal SPA (no routing)
+- React (Vite) for a fast, minimal SPA
 - Tailwind CSS for styling
 - Displays:
   - Input form for the cron expression
