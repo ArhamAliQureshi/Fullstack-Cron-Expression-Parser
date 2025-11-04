@@ -6,7 +6,6 @@ import { postJson, postText } from './utils/fetchJson';
 import type { ParseResponse } from './types';
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? "/api";
-console.log(import.meta.env,"<<<<<<<")
 
 function App() {
   const [expression, setExpression] = useState('');
@@ -47,12 +46,10 @@ function App() {
           { expression: expression.trim() },
           abortControllerRef.current.signal
         );
-        console.log(explanationResponse,"<<<<<<<<")
         setExplanation(explanationResponse);
       } catch (explanationErr) {
-        console.log(explanationErr,"M<<<<<<<")
         // If explanation API fails, fall back to response explanation or default message
-        setExplanation(response.explanation || "LLM(AI) services is not available");
+        setExplanation(response.explanation || "LLM (AI) services are not available");
       }
     } catch (err) {
       if (err instanceof Error && err.name === 'AbortError') {

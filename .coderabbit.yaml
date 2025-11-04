@@ -1,0 +1,85 @@
+# CodeRabbit Configuration
+# This file configures CodeRabbit AI code review settings
+
+# Language settings
+language: "en"
+
+# Review settings
+review:
+  # Automatically review PRs
+  auto_review: true
+  
+  # Review comments
+  review_comment_lgtm: false
+  
+  # Paths to review
+  paths:
+    - "backend/src/**"
+    - "frontend/src/**"
+  
+  # Paths to ignore
+  ignore:
+    - "**/node_modules/**"
+    - "**/dist/**"
+    - "**/*.spec.ts"
+    - "**/*.test.ts"
+    - "**/coverage/**"
+    - "**/*.map"
+    - "**/*.d.ts"
+    - "**/build/**"
+  
+  # Code suggestions
+  suggestions:
+    - "performance"
+    - "security"
+    - "best_practices"
+    - "readability"
+    - "maintainability"
+    - "type_safety"
+  
+  # Review depth
+  review_depth: "thorough"
+  
+  # Focus areas for this project
+  focus:
+    - "TypeScript best practices"
+    - "React patterns"
+    - "NestJS architecture"
+    - "API design"
+    - "Error handling"
+    - "Code organization"
+
+# Chat settings (for CodeRabbit chat feature)
+chat:
+  enabled: true
+
+# Commit messages
+commit:
+  auto_reply: false
+
+# Summaries
+summaries:
+  enabled: true
+  # Language for summaries
+  language: "en"
+  
+# File patterns for review
+file_patterns:
+  include:
+    - "**/*.ts"
+    - "**/*.tsx"
+    - "**/*.js"
+    - "**/*.jsx"
+    - "**/*.json"
+  
+# Project-specific guidelines
+guidelines:
+  - "Follow TypeScript best practices"
+  - "Maintain type safety throughout"
+  - "Use proper error handling"
+  - "Follow React hooks best practices"
+  - "Use NestJS dependency injection patterns"
+  - "Keep functions small and focused"
+  - "Add proper JSDoc comments for complex functions"
+  - "Ensure proper separation of concerns"
+
