@@ -14,6 +14,17 @@ export class AppService {
   }
 
   parseCronExpression(expression: string): CronParseResult {
+    // Validate input
+    if (!expression || typeof expression !== 'string') {
+      throw new BadRequestException('Expression must be a non-empty string');
+    }
+
+    // Basic format validation
+    const cronRegex = /^[\d\s\*\/\-\,]+/;
+    if (!cronRegex.test(expression)) {
+      throw new BadRequestException('Invalid cron expression format');
+    }
+
     const parts = expression.trim().split(/\s+/);
     if (parts.length < 6) {
       throw new BadRequestException('Invalid cron: expected 6 space-separated parts');
@@ -67,7 +78,7 @@ export class AppService {
     const hours = expandField(hourField, 0, 23);
     const days_of_month = expandField(domField, 1, 31);
     const months = expandField(monField, 1, 12);
-    const days_of_week = expandField(dowField, 0, 6).map((d) => (d === 0 ? 0 : d));
+    const days_of_week = expandField(dowField, 0, 6);
 
     return {
       minutes,
@@ -80,7 +91,8 @@ export class AppService {
   }
   
   async explainCronExpression(expression: string): Promise<string> {
-    const prompt = `Explain this cron schedule in a way that is easy to understand "${expression}". Do not invent values.
+    try {
+      const prompt = `Explain this cron schedule in a way that is easy to understand "${expression}". Do not invent values.
     For Example like this: 
     This cron job will execute the \`/usr/bin/find\` command:
     * Every 15 minutes (0, 15, 30, 45)
@@ -88,6 +100,11 @@ export class AppService {
     *  On the 1st, 2nd, 3rd, and 15th days of the month
     * Every other month
     * Only on Mondays, Tuesdays, Wednesdays, Thursdays, and Fridays.`;
-    return this.genai.generateText(prompt);
+      return await this.genai.generateText(prompt);
+    } catch (error) {
+      throw new BadRequestException(
+        `Failed to generate explanation: ${error instanceof Error ? error.message : 'Unknown error'}`,
+      );
+    }
   }
 }

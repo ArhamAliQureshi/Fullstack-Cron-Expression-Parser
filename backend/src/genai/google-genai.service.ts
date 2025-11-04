@@ -31,32 +31,5 @@ export class GoogleGenAIService {
     });
     return response.text ?? '';
   }
-
-//   async embedText(text: string, model: string = 'text-embedding-004'): Promise<number[]> {
-//     const embeddingModel = this.getModel(model);
-//     const result = await embeddingModel.embedContent(text);
-//     // Per @google/genai unified SDK, embeddings are in result.embedding.values
-//     return result.embedding.values as number[];
-//   }
-
-//   async chat(messages: ChatMessage[], model: string = 'gemini-1.5-flash'): Promise<string> {
-//     if (!messages || messages.length === 0) {
-//       throw new Error('messages must include at least one message');
-//     }
-
-//     const genModel = this.getModel(model);
-
-//     const history = messages.slice(0, -1).map((m) => ({
-//       role: m.role,
-//       parts: [{ text: m.content }],
-//     }));
-
-//     const last = messages[messages.length - 1];
-//     const chat = await genModel.startChat({ history });
-//     const sendResult = await chat.sendMessage(last.content);
-//     const response = await sendResult.response;
-//     return response.text();
-//   }
 }
-
 

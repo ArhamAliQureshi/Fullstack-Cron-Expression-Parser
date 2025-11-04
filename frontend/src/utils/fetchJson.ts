@@ -16,7 +16,11 @@ export async function postJson<T>(url: string, body: unknown, signal?: AbortSign
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error)) {
-      const message = error.response?.data || error.message || `HTTP ${error.response?.status}`;
+      const status = error.response?.status;
+      const message =
+        error.response?.data ||
+        error.message ||
+        (status ? `HTTP ${status}` : 'Unknown error');
       throw new Error(typeof message === 'string' ? message : JSON.stringify(message));
     }
     throw error;
@@ -33,7 +37,11 @@ export async function postText(url: string, body: unknown, signal?: AbortSignal)
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error)) {
-      const message = error.response?.data || error.message || `HTTP ${error.response?.status}`;
+      const status = error.response?.status;
+      const message =
+        error.response?.data ||
+        error.message ||
+        (status ? `HTTP ${status}` : 'Unknown error');
       throw new Error(typeof message === 'string' ? message : JSON.stringify(message));
     }
     throw error;
